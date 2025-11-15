@@ -90,23 +90,101 @@ const testimonialSwiper = new Swiper(".testimonial__wrapper", {
 });
 
 /* 
-ScrollReveal
+ScrollReveal - Enhanced Animations
 ----------------------------------------------*/
 const sr = ScrollReveal({
-  distance: "100px",
-  duration: 1500,
-  delay: 200,
-  reset: true,
+  distance: "60px",
+  duration: 2000,
+  delay: 100,
+  reset: false,
+  easing: "cubic-bezier(0.5, 0, 0, 1)",
+  opacity: 0,
+  scale: 0.9,
 });
 
-sr.reveal(
-  ".home__content, .about__img, .testimonial__wrapper, .footer__wrapper"
-);
-sr.reveal(".home__img, .about__content", { origin: "top" });
-sr.reveal(
-  ".service__item, .skill__item, .experience__group, .portfolio__project, .blog__card",
-  { interval: 100 }
-);
+// Home section - Slide from left with fade
+sr.reveal(".home__content", { 
+  origin: "left",
+  distance: "80px",
+  duration: 1800,
+  delay: 300,
+  scale: 0.95,
+});
+
+// Home image - Slide from right with scale
+sr.reveal(".home__img", { 
+  origin: "right",
+  distance: "80px",
+  duration: 1800,
+  delay: 500,
+  scale: 0.9,
+});
+
+// Section headers - Fade in from bottom
+sr.reveal(".section__header", {
+  origin: "bottom",
+  distance: "50px",
+  duration: 1500,
+  delay: 200,
+  scale: 1,
+});
+
+// Service items - Staggered fade and slide from bottom
+sr.reveal(".service__item", {
+  origin: "bottom",
+  distance: "60px",
+  duration: 1600,
+  interval: 150,
+  scale: 0.95,
+  rotate: { x: 0, y: 0, z: 0 },
+});
+
+// Skill items - Staggered with slight rotation
+sr.reveal(".skill__item", {
+  origin: "bottom",
+  distance: "70px",
+  duration: 1700,
+  interval: 120,
+  scale: 0.9,
+  rotate: { x: 0, y: 0, z: -5 },
+});
+
+// Portfolio/Project items - Scale and fade
+sr.reveal(".portfolio__video-item", {
+  origin: "bottom",
+  distance: "80px",
+  duration: 1800,
+  interval: 200,
+  scale: 0.85,
+  rotate: { x: 0, y: 0, z: 0 },
+});
+
+// Video Resume section - Fade in with scale
+sr.reveal(".video-resume__wrapper", {
+  origin: "bottom",
+  distance: "100px",
+  duration: 2000,
+  delay: 300,
+  scale: 0.9,
+});
+
+// Achievement items - Slide from left
+sr.reveal(".achievement__item", {
+  origin: "left",
+  distance: "60px",
+  duration: 1600,
+  interval: 150,
+  scale: 0.95,
+});
+
+// Footer - Fade in from bottom
+sr.reveal(".footer__wrapper", {
+  origin: "bottom",
+  distance: "80px",
+  duration: 1800,
+  delay: 200,
+  scale: 1,
+});
 
 /* 
 Resume PDF Modal
